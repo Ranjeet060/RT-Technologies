@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRTQ Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: rgba(15, 23, 42, 0.8);
+        --panel-soft: rgba(30, 41, 59, 0.95);
+        --text: #f8fafc;
+        --muted: #a1a7c2;
+        --primary: #6c63ff;
+        --secondary: #00d4ff;
+        --accent: #8b76ff;
+        --success: #34d399;
+        --shadow: 0 28px 80px rgba(12, 17, 42, 0.28);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top left, rgba(108, 99, 255, 0.22), transparent 25%),
+          radial-gradient(circle at bottom right, rgba(0, 212, 255, 0.18), transparent 30%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .portal-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .brand small {
+        display: block;
+        color: var(--muted);
+      }
+
+      .user-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: rgba(108, 99, 255, 0.08);
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        border-radius: 999px;
+        padding: 0.6rem 0.9rem;
+      }
+
+      .portal-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .avatar {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        font-weight: 700;
+      }
+
+      .hero-panel {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.5rem;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 28px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .welcome h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(2rem, 3vw, 3rem);
+      }
+
+      .welcome p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 600px;
+      }
+
+      .status-box {
+        padding: 1.2rem;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(0, 212, 255, 0.1));
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .status-box h3 {
+        margin: 0 0 0.6rem;
+      }
+
+      .status-box p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .stats-grid {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .stat-card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 22px;
+        padding: 1.2rem;
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: 1.9rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-card span {
+        color: var(--muted);
+      }
+
+      .section-grid {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.5rem;
+      }
+
+      .course-list,
+      .task-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .course-item,
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+      }
+
+      .course-item .meta {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .course-icon,
+      .task-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(108, 99, 255, 0.14);
+        color: var(--secondary);
+      }
+
+      .course-item h4,
+      .task-item h4 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .course-item small,
+      .task-item small {
+        color: var(--muted);
+      }
+
+      .badge {
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        background: rgba(52, 211, 153, 0.1);
+        color: var(--success);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+      }
+
+      .task-item .badge {
+        background: rgba(0, 212, 255, 0.1);
+        color: var(--secondary);
+        border-color: rgba(0, 212, 255, 0.2);
+      }
+
+      .quick-links {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .quick-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+        border-radius: 16px;
+        padding: 0.9rem 1rem;
+        text-decoration: none;
+      }
+
+      .quick-link span {
+        font-weight: 600;
+      }
+
+      @media (max-width: 820px) {
+        .hero-panel,
+        .section-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><img src="BRTQ logo.jpeg" alt="BRTQ logo" /></div>
+          <div>
+            <h1>BRTQ</h1>
+            <small>Student & Intern Portal</small>
+          </div>
+        </div>
+
+        <div class="user-pill">
+          <div class="avatar">S</div>
+          <div>
+            <strong>Student Login</strong><br />
+            <span style="color: var(--muted); font-size: 0.82rem;">Welcome back</span>
+          </div>
+        </div>
+        <a class="portal-link" href="admin.html"><i class="fas fa-shield-halved"></i> Admin workspace</a>
+      </header>
+
+      <main>
+        <section class="hero-panel">
+          <div class="panel welcome">
+            <h2>Welcome, Student</h2>
+            <p>Continue your learning journey with BRTQ. Build skills, complete projects, and grow with mentorship designed for real-world experience.</p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <strong>12</strong>
+                <span>Courses</span>
+              </div>
+              <div class="stat-card">
+                <strong>4</strong>
+                <span>Active projects</span>
+              </div>
+              <div class="stat-card">
+                <strong>86%</strong>
+                <span>Progress</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel status-box">
+            <h3>Learning status</h3>
+            <p>Your internship progress is on track. Complete the next lab to unlock your next achievement badge.</p>
+          </div>
+        </section>
+
+        <section class="section-grid">
+          <div class="panel">
+            <h3>My courses</h3>
+            <div class="course-list">
+              <div class="course-item">
+                <div class="meta">
+                  <div class="course-icon"><i class="fas fa-code"></i></div>
+                  <div>
+                    <h4>Full-Stack Web Development</h4>
+                    <small>Module 5 of 8</small>
+                  </div>
+                </div>
+                <span class="badge">In progress</span>
+              </div>
+
+              <div class="course-item">
+                <div class="meta">
+                  <div class="course-icon"><i class="fas fa-robot"></i></div>
+                  <div>
+                    <h4>AI Product Engineering</h4>
+                    <small>Module 2 of 6</small>
+                  </div>
+                </div>
+                <span class="badge">Review</span>
+              </div>
+
+              <div class="course-item">
+                <div class="meta">
+                  <div class="course-icon"><i class="fas fa-cloud"></i></div>
+                  <div>
+                    <h4>Cloud Systems & DevOps</h4>
+                    <small>Module 1 of 5</small>
+                  </div>
+                </div>
+                <span class="badge">New</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Quick access</h3>
+            <div class="quick-links">
+              <a href="#" class="quick-link"><span>My dashboard</span><i class="fas fa-arrow-right"></i></a>
+              <a href="#" class="quick-link"><span>Assignments</span><i class="fas fa-arrow-right"></i></a>
+              <a href="#" class="quick-link"><span>Mentor sessions</span><i class="fas fa-arrow-right"></i></a>
+              <a href="#" class="quick-link"><span>Resources</span><i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

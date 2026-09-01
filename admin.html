@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BRTQ administrator workspace" />
+  <title>BRTQ Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root { --ink: #17222d; --muted: #6c7983; --paper: #f5f7f4; --panel: #fff; --line: #dce4df; --teal: #087f72; --teal-dark: #075d56; --coral: #e76f51; --shadow: 0 18px 55px rgba(23,34,45,.08); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(circle at 100% 0, #d9f2ed 0, transparent 28%), var(--paper); font-family: 'DM Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(100% - 2.5rem, 1240px); margin: 0 auto; padding: 1.25rem 0 3rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0 1.5rem; }
+    .brand, .top-actions, .user { display: flex; align-items: center; gap: .75rem; }
+    .brand-mark { width: 46px; height: 46px; overflow: hidden; border-radius: 14px; background: #dcefeb; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand strong, h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .brand strong { display: block; letter-spacing: .08em; }
+    .brand small, .user small { color: var(--muted); }
+    .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+    .top-actions a, .logout { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: .65rem .85rem; color: var(--muted); }
+    .logout { color: var(--coral); }
+    .user { padding-left: .75rem; border-left: 1px solid var(--line); }
+    .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: white; background: var(--teal); font-weight: 700; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 2rem 0 1.5rem; }
+    .eyebrow { margin: 0 0 .5rem; color: var(--teal); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; }
+    .intro p { max-width: 540px; margin: .8rem 0 0; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat, .panel { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.84); box-shadow: var(--shadow); }
+    .stat { padding: 1.1rem 1.2rem; }
+    .stat strong { display: block; font: 700 2rem 'Space Grotesk', sans-serif; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, .75fr); gap: 1.5rem; align-items: start; }
+    .panel { padding: 1.4rem; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+    h2 { margin: 0; font-size: 1.25rem; }
+    .panel-heading span { color: var(--muted); font-size: .82rem; }
+    .lecture-list { display: grid; gap: .75rem; }
+    .lecture-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: .85rem; align-items: center; padding: .9rem; border: 1px solid var(--line); border-radius: 12px; }
+    .type-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--teal); background: #e5f5f1; }
+    .type-icon.live { color: var(--coral); background: #fff0eb; }
+    .lecture-row h3 { margin: 0 0 .2rem; font-size: 1rem; }
+    .lecture-row p, .empty { margin: 0; color: var(--muted); font-size: .84rem; }
+    .row-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; color: var(--muted); font-size: .76rem; }
+    .delete-btn { width: 34px; height: 34px; border: 1px solid #f4c8bd; border-radius: 9px; color: var(--coral); background: #fff8f6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .field { display: grid; gap: .35rem; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    input, textarea, select { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: .72rem .8rem; color: var(--ink); background: #fbfcfb; outline: none; }
+    textarea { min-height: 82px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8,127,114,.1); }
+    .form-note { margin: .7rem 0 0; color: var(--muted); font-size: .75rem; }
+    .primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; border: 0; border-radius: 10px; padding: .82rem 1rem; color: white; background: var(--teal); font-weight: 700; }
+    .primary:hover { background: var(--teal-dark); }
+    .people { margin-top: 1.5rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: .8rem .5rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+    .role { display: inline-block; border-radius: 999px; padding: .25rem .55rem; color: var(--teal-dark); background: #e5f5f1; font-size: .72rem; font-weight: 700; text-transform: capitalize; }
+    .toast { position: fixed; right: 1.25rem; bottom: 1.25rem; transform: translateY(130%); padding: .8rem 1rem; border-radius: 10px; color: white; background: var(--ink); box-shadow: var(--shadow); transition: transform .25s ease; }
+    .toast.show { transform: translateY(0); }
+    @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .shell { width: min(100% - 1.25rem, 1240px); } .topbar, .intro { align-items: flex-start; flex-direction: column; } .top-actions { justify-content: flex-start; } .user { border-left: 0; padding-left: 0; } .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <div class="brand-mark"><img src="BRTQ logo.jpeg" alt="BRTQ logo" /></div>
+        <div><strong>BRTQ</strong><small>Admin workspace</small></div>
+      </a>
+      <div class="top-actions">
+        <a href="classes.html"><i class="fas fa-display"></i> View classes</a>
+        <a href="student.html"><i class="fas fa-chart-line"></i> Student portal</a>
+        <div class="user"><div class="avatar" id="admin-avatar">A</div><div><strong id="admin-name">Admin Staff</strong><small id="admin-email">admin@brtq.com</small></div></div>
+        <button class="logout" id="logout-button" type="button"><i class="fas fa-arrow-right-from-bracket"></i> Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">Control center</p><h1>Keep learning moving.</h1><p>Review your learner community and publish the next live or on-demand experience from one place.</p></div>
+      </section>
+
+      <section class="stats" aria-label="Workspace summary">
+        <div class="stat"><strong id="student-count">0</strong><span>Registered learners</span></div>
+        <div class="stat"><strong id="lecture-count">0</strong><span>Total lectures</span></div>
+        <div class="stat"><strong id="live-count">0</strong><span>Live sessions</span></div>
+        <div class="stat"><strong id="recorded-count">0</strong><span>Recorded lessons</span></div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-heading"><h2>Lecture library</h2><span id="library-label">0 published</span></div>
+          <div class="lecture-list" id="lecture-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h2>Add a lecture</h2><span>Publish instantly</span></div>
+          <form id="lecture-form">
+            <div class="form-grid">
+              <div class="field full"><label for="lecture-title">Lecture title</label><input id="lecture-title" name="title" type="text" placeholder="e.g. React State Patterns" required /></div>
+              <div class="field"><label for="lecture-type">Lecture type</label><select id="lecture-type" name="type"><option value="live">Live lecture</option><option value="recorded">Recorded lecture</option></select></div>
+              <div class="field"><label for="lecture-course">Course</label><input id="lecture-course" name="course" type="text" placeholder="e.g. Full-Stack Web Development" required /></div>
+              <div class="field"><label for="lecture-instructor">Instructor</label><input id="lecture-instructor" name="instructor" type="text" placeholder="Instructor name" required /></div>
+              <div class="field"><label for="lecture-duration">Duration</label><input id="lecture-duration" name="duration" type="text" placeholder="e.g. 90 minutes" required /></div>
+              <div class="field"><label for="lecture-date" id="date-label">Date and time</label><input id="lecture-date" name="date" type="datetime-local" required /></div>
+              <div class="field"><label for="lecture-url" id="url-label">Meeting link</label><input id="lecture-url" name="url" type="url" placeholder="https://..." required /></div>
+              <div class="field full"><label for="lecture-description">Description</label><textarea id="lecture-description" name="description" placeholder="What will learners take away?" required></textarea></div>
+              <div class="field full"><button class="primary" type="submit"><i class="fas fa-plus"></i> Publish lecture</button></div>
+            </div>
+            <p class="form-note">Live lectures use a meeting link. Recorded lectures use a watch link.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel people">
+        <div class="panel-heading"><h2>People directory</h2><span id="people-label">0 accounts</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody id="people-list"></tbody></table></div>
+        <p class="empty" id="people-empty">No registered accounts yet.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
